@@ -1,0 +1,102 @@
+.employee-sidebar {
+  width: 260px;
+  height: 100vh;
+
+  background: #0f355e;
+  color: white;
+
+  display: flex;
+  flex-direction: column;
+
+  position: fixed;
+  left: 0;
+  top: 0;
+
+  z-index: 1000;
+  box-sizing: border-box;
+}
+
+.employee-logo {
+  padding: 30px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.15);
+  box-sizing: border-box;
+}
+
+.employee-logo h2 {
+  margin: 0;
+  font-size: 28px;
+}
+
+.employee-logo p {
+  margin-top: 5px;
+  margin-bottom: 0;
+  color: #cbd5e1;
+}
+
+.employee-menu {
+  flex: 1;
+  padding: 20px 15px;
+  overflow-y: auto;
+}
+
+.employee-menu-title {
+  font-size: 12px;
+  letter-spacing: 2px;
+  color: #94a3b8;
+  margin: 20px 15px 10px;
+}
+
+.employee-menu-item {
+  display: flex;
+  align-items: center;
+
+  gap: 12px;
+
+  padding: 14px 16px;
+  margin-bottom: 5px;
+
+  color: #cbd5e1;
+  text-decoration: none;
+
+  border-radius: 8px;
+
+  transition: 0.2s;
+}
+
+.employee-menu-item:hover {
+  background: rgba(255, 255, 255, 0.1);
+  color: white;
+}
+
+.employee-menu-item.active {
+  background: white;
+  color: #0f355e;
+  font-weight: 600;
+}
+
+.employee-logout {
+  margin: 20px;
+  padding: 14px;
+
+  border: none;
+  border-radius: 8px;
+
+  background: #ef4444;
+  color: white;
+
+  cursor: pointer;
+
+  display: flex;
+  justify-content: center;
+  align-items: center;
+
+  gap: 10px;
+
+  font-size: 15px;
+
+  flex-shrink: 0;
+}
+
+.employee-logout:hover {
+  background: #dc2626;
+}

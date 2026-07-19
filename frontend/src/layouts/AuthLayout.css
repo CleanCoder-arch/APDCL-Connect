@@ -1,0 +1,87 @@
+.auth-layout{
+
+    display:flex;
+
+    min-height:100vh;
+
+}
+
+.auth-left{
+
+    flex:1;
+
+    background:linear-gradient(135deg,#0F4C81,#163D66);
+
+    display:flex;
+
+    justify-content:center;
+
+    align-items:center;
+
+    color:white;
+
+}
+
+.overlay{
+
+    text-align:center;
+
+    padding:50px;
+
+}
+
+.overlay h1{
+
+    font-size:48px;
+
+    margin-bottom:15px;
+
+}
+
+.overlay p{
+
+    font-size:22px;
+
+    margin-bottom:15px;
+
+}
+
+.overlay span{
+
+    opacity:.9;
+
+    font-size:17px;
+
+}
+
+.auth-right{
+
+    flex:1;
+
+    display:flex;
+
+    justify-content:center;
+
+    align-items:center;
+
+    background:#F4F7FB;
+
+    padding:40px;
+
+}
+
+@media(max-width:900px){
+
+.auth-left{
+
+display:none;
+
+}
+
+.auth-right{
+
+flex:1;
+
+}
+
+}
