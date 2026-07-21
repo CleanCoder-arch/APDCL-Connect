@@ -7,6 +7,7 @@ const departmentController = require("./department.controller");
 const verifyToken = require("../../middleware/auth.middleware");
 const authorize = require("../../middleware/role.middleware");
 const validate = require("../../middleware/validate.middleware");
+const authMiddleware = require("../../middleware/auth.middleware");
 
 const {
     createDepartmentSchema,
@@ -27,6 +28,12 @@ router.get(
     "/",
     verifyToken,
     departmentController.getDepartments
+);
+
+router.get(
+    "/dashboard",
+    authMiddleware,
+    departmentController.getDepartmentDashboard
 );
 
 // Get Department By ID
@@ -52,6 +59,12 @@ router.delete(
     verifyToken,
     authorize("Admin"),
     departmentController.deleteDepartment
+);
+
+router.get(
+    "/:id/employees",
+    authMiddleware,
+    departmentController.getDepartmentEmployees
 );
 
 module.exports = router;

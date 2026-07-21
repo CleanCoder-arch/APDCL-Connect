@@ -14,3 +14,10 @@ export const updateDepartment = (id, data) =>
 
 export const deleteDepartment = (id) =>
   api.delete(`/departments/${id}`);
+
+// NEW
+export const getDepartmentDashboard = () =>
+  api.get("/departments/dashboard");
+
+export const getDepartmentEmployees = (departmentId) =>
+  api.get(`/departments/${departmentId}/employees`);

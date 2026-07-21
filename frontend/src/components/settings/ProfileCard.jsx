@@ -58,9 +58,6 @@ const ProfileCard = ({ profile }) => {
         </div>
       </div>
 
-      <button className="primary-btn">
-        Edit Profile
-      </button>
     </div>
   );
 };

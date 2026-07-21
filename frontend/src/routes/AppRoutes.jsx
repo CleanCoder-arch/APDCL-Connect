@@ -7,7 +7,6 @@ import { Routes, Route, Navigate } from "react-router-dom";
 import Dashboard from "../pages/Dashboard";
 import Employees from "../pages/Employees";
 import Departments from "../pages/Departments";
-import Designations from "../pages/Designations";
 import Roles from "../pages/Roles";
 import Complaints from "../pages/Complaints";
 import Analytics from "../pages/Analytics";
@@ -53,6 +52,8 @@ import AdminCommunityFeed from "../pages/AdminCommunityFeed";
 
 import EmployeeProfile from "../pages/EmployeeProfile";
 
+import DepartmentDashboard from "../pages/DepartmentDashboard";
+
 const AppRoutes = () => {
   return (
     <Routes>
@@ -81,9 +82,9 @@ const AppRoutes = () => {
 
         <Route path="/employees" element={<Employees />} />
 
-        <Route path="/departments" element={<Departments />} />
+        <Route path="/departments" element={<DepartmentDashboard />} />
 
-        <Route path="/designations" element={<Designations />} />
+        <Route path="/departments/manage" element={<Departments />} />
 
         <Route path="/roles" element={<Roles />} />
 

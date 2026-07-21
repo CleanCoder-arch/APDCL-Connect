@@ -1,164 +1,131 @@
 import { useEffect, useState } from "react";
+import { FaSearch } from "react-icons/fa";
 
 import { getDepartments } from "../../api/department.api";
 import { getRoles } from "../../api/role.api";
 
+import "./Employee.css";
+
 const EmployeeFilters = ({ filters, setFilters }) => {
+  const [departments, setDepartments] = useState([]);
+  const [roles, setRoles] = useState([]);
 
-    const [departments, setDepartments] = useState([]);
+  useEffect(() => {
+    const loadFilters = async () => {
+      try {
+        const [deptRes, roleRes] = await Promise.all([
+          getDepartments({
+            page: 1,
+            limit: 100,
+          }),
+          getRoles({
+            page: 1,
+            limit: 100,
+          }),
+        ]);
 
-    const [roles, setRoles] = useState([]);
+        setDepartments(
+          deptRes.data.data.departments || []
+        );
 
-    useEffect(() => {
+        setRoles(
+          roleRes.data.data.roles || []
+        );
+      } catch (err) {
+        console.error(err);
+      }
+    };
 
-        const loadFilters = async () => {
+    loadFilters();
+  }, []);
 
-            try {
+  return (
+    <div className="employee-toolbar">
 
-                const [deptRes, roleRes] = await Promise.all([
-                    getDepartments({
-                        page: 1,
-                        limit: 100,
-                    }),
-                    getRoles({
-                        page: 1,
-                        limit: 100,
-                    }),
-                ]);
+      <div className="search-box">
 
-                setDepartments(
-                    deptRes.data.data.departments || []
-                );
+        <FaSearch className="search-icon" />
 
-                setRoles(
-                    roleRes.data.data.roles || []
-                );
+        <input
+          type="text"
+          placeholder="Search employee..."
+          value={filters.search}
+          onChange={(e) =>
+            setFilters((prev) => ({
+              ...prev,
+              search: e.target.value,
+              page: 1,
+            }))
+          }
+        />
 
-            }
+      </div>
 
-            catch (err) {
+      <select
+        className="toolbar-select"
+        value={filters.status}
+        onChange={(e) =>
+          setFilters((prev) => ({
+            ...prev,
+            status: e.target.value,
+            page: 1,
+          }))
+        }
+      >
+        <option value="">All Status</option>
+        <option value="ACTIVE">Active</option>
+        <option value="INACTIVE">Inactive</option>
+        <option value="SUSPENDED">Suspended</option>
+      </select>
 
-                console.error(err);
+      <select
+        className="toolbar-select"
+        value={filters.department}
+        onChange={(e) =>
+          setFilters((prev) => ({
+            ...prev,
+            department: e.target.value,
+            page: 1,
+          }))
+        }
+      >
+        <option value="">All Departments</option>
 
-            }
+        {departments.map((department) => (
+          <option
+            key={department.id}
+            value={department.department_name}
+          >
+            {department.department_name}
+          </option>
+        ))}
+      </select>
 
-        };
+      <select
+        className="toolbar-select"
+        value={filters.role}
+        onChange={(e) =>
+          setFilters((prev) => ({
+            ...prev,
+            role: e.target.value,
+            page: 1,
+          }))
+        }
+      >
+        <option value="">All Roles</option>
 
-        loadFilters();
+        {roles.map((role) => (
+          <option
+            key={role.id}
+            value={role.role_name}
+          >
+            {role.role_name}
+          </option>
+        ))}
+      </select>
 
-    }, []);
-
-    return (
-
-        <div
-            style={{
-                display: "flex",
-                gap: 15,
-                marginBottom: 25,
-            }}
-        >
-
-            {/* Search */}
-
-            <input
-                placeholder="Search employee..."
-                value={filters.search}
-                onChange={(e) =>
-                    setFilters((prev) => ({
-                        ...prev,
-                        search: e.target.value,
-                        page: 1,
-                    }))
-                }
-            />
-
-            {/* Status */}
-
-            <select
-                value={filters.status}
-                onChange={(e) =>
-                    setFilters((prev) => ({
-                        ...prev,
-                        status: e.target.value,
-                        page: 1,
-                    }))
-                }
-            >
-
-                <option value="">All Status</option>
-
-                <option value="ACTIVE">ACTIVE</option>
-
-                <option value="INACTIVE">INACTIVE</option>
-
-                <option value="SUSPENDED">SUSPENDED</option>
-
-            </select>
-
-            {/* Department */}
-
-            <select
-                value={filters.department}
-                onChange={(e) =>
-                    setFilters((prev) => ({
-                        ...prev,
-                        department: e.target.value,
-                        page: 1,
-                    }))
-                }
-            >
-
-                <option value="">All Departments</option>
-
-                {departments.map((department) => (
-
-                    <option
-                        key={department.id}
-                        value={department.department_name}
-                    >
-
-                        {department.department_name}
-
-                    </option>
-
-                ))}
-
-            </select>
-
-            {/* Role */}
-
-            <select
-                value={filters.role}
-                onChange={(e) =>
-                    setFilters((prev) => ({
-                        ...prev,
-                        role: e.target.value,
-                        page: 1,
-                    }))
-                }
-            >
-
-                <option value="">All Roles</option>
-
-                {roles.map((role) => (
-
-                    <option
-                        key={role.id}
-                        value={role.role_name}
-                    >
-
-                        {role.role_name}
-
-                    </option>
-
-                ))}
-
-            </select>
-
-        </div>
-
-    );
-
+    </div>
+  );
 };
 
 export default EmployeeFilters;

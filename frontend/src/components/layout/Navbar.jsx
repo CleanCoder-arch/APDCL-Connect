@@ -1,9 +1,10 @@
 import "./Navbar.css";
 import { useAuth } from "../../hooks/useAuth";
 import { useLocation } from "react-router-dom";
+import CurrentDateTime from "./CurrentDateTime";
+import NotificationDropdown from "./NotificationDropdown";
 
 import {
-  FaSearch,
   FaBell,
   FaUserCircle,
 } from "react-icons/fa";
@@ -17,9 +18,9 @@ const Navbar = () => {
     "/dashboard": "Dashboard",
     "/employees": "Employees",
     "/departments": "Departments",
-    "/designations": "Designations",
+    "/complaints": "Company Queries",
     "/roles": "Roles",
-    "/complaints": "Complaints",
+    "/community": "Community",
     "/analytics": "Analytics",
     "/settings": "Settings",
   };
@@ -45,44 +46,26 @@ const Navbar = () => {
       {/* Right Side */}
       <div className="navbar-right">
 
-        {/* Search */}
-        <div className="search-box">
-          <FaSearch color="#64748b" />
+  <CurrentDateTime />
 
-          <input
-            type="text"
-            placeholder="Search..."
-          />
-        </div>
+  <NotificationDropdown />
 
-        {/* Notification */}
-        <FaBell
-          className="icon"
-          size={20}
-        />
 
-        {/* User Profile */}
-        <div className="profile">
+  <div className="profile">
 
-          <FaUserCircle
-            size={38}
-            color="#2563eb"
-          />
+    <FaUserCircle
+      size={38}
+      color="#2563eb"
+    />
 
-          <div>
-            <h4>
-              {user?.fullName || "User"}
-            </h4>
+    <div>
+      <h4>{user?.fullName || "User"}</h4>
+      <p>{user?.role || ""}</p>
+    </div>
 
-            <p>
-              {user?.role || ""}
-            </p>
-          </div>
+  </div>
 
-        </div>
-
-      </div>
-
+</div>
     </div>
   );
 };

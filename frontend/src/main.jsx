@@ -11,6 +11,8 @@ import { Toaster } from "react-hot-toast";
 
 import { AuthProvider } from "./context/AuthContext";
 
+import "./styles/table.css";
+
 ReactDOM.createRoot(document.getElementById("root")).render(
 
     <React.StrictMode>

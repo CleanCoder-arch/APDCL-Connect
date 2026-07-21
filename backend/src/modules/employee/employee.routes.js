@@ -47,7 +47,7 @@ router.get(
 
 // ==========================================
 // GET LOGGED-IN EMPLOYEE PROFILE
-// IMPORTANT: Keep this ABOVE /:id
+// IMPORTANT: Must stay ABOVE /:id
 // ==========================================
 
 router.get(
@@ -71,6 +71,7 @@ router.get(
 
 // ==========================================
 // UPDATE EMPLOYEE - ADMIN
+// Partial Update Supported
 // ==========================================
 
 router.put(

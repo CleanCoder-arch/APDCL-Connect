@@ -55,6 +55,31 @@ class DashboardController {
         }
     }
 
+    async employeeDashboard(req,res,next){
+
+    try{
+
+        const data =
+        await dashboardService.getEmployeeDashboard(
+            req.user.id
+        );
+
+        return res.json({
+
+            success:true,
+
+            data
+
+        });
+
+    }catch(error){
+
+        next(error);
+
+    }
+
+}
+
 }
 
 module.exports = new DashboardController();

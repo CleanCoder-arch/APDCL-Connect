@@ -1,5 +1,4 @@
 import { useEffect, useState } from "react";
-
 import {
   getPostComments,
   addPostComment,
@@ -12,10 +11,6 @@ const PostComments = ({ postId, onClose }) => {
   const [submitting, setSubmitting] = useState(false);
   const [error, setError] = useState("");
 
-  // ===============================
-  // LOAD COMMENTS
-  // ===============================
-
   const loadComments = async () => {
     try {
       setLoading(true);
@@ -25,8 +20,7 @@ const PostComments = ({ postId, onClose }) => {
 
       setComments(response.data.data || []);
     } catch (err) {
-      console.error("Unable to load comments:", err);
-
+      console.error(err);
       setError("Unable to load comments.");
     } finally {
       setLoading(false);
@@ -39,37 +33,28 @@ const PostComments = ({ postId, onClose }) => {
     }
   }, [postId]);
 
-  // ===============================
-  // ADD COMMENT
-  // ===============================
-
   const handleAddComment = async () => {
-    const trimmedComment = commentText.trim();
+    const text = commentText.trim();
 
-    if (!trimmedComment) {
-      alert("Please enter a comment");
+    if (!text) {
+      alert("Please enter a comment.");
       return;
     }
 
     try {
       setSubmitting(true);
 
-      await addPostComment(
-        postId,
-        trimmedComment
-      );
+      await addPostComment(postId, text);
 
       setCommentText("");
 
-      // Reload comments immediately
       await loadComments();
-
     } catch (err) {
-      console.error("Unable to add comment:", err);
+      console.error(err);
 
       alert(
         err.response?.data?.message ||
-          "Unable to add comment"
+          "Unable to add comment."
       );
     } finally {
       setSubmitting(false);
@@ -77,135 +62,134 @@ const PostComments = ({ postId, onClose }) => {
   };
 
   return (
-    <div
-      style={{
-        marginTop: "15px",
-        padding: "15px",
-        background: "#f8fafc",
-        borderRadius: "6px",
-      }}
-    >
-      {/* HEADER */}
+    <div className="comments-wrapper">
 
-      <div
-        style={{
-          display: "flex",
-          justifyContent: "space-between",
-          alignItems: "center",
-          marginBottom: "15px",
-        }}
-      >
-        <strong>
-          💬 Comments ({comments.length})
-        </strong>
+      <div className="comments-header">
+
+        <div>
+          <h3>
+            Comments ({comments.length})
+          </h3>
+
+          <p>
+            Employee discussion on this query
+          </p>
+        </div>
 
         {onClose && (
-          <button onClick={onClose}>
+          <button
+            className="close-btn"
+            onClick={onClose}
+          >
             Close
           </button>
         )}
+
       </div>
 
-      {/* COMMENTS LIST */}
-
-      {loading ? (
-        <p>Loading comments...</p>
-      ) : error ? (
-        <p>{error}</p>
-      ) : comments.length === 0 ? (
-        <p>
-          No comments yet. Be the first to comment.
-        </p>
-      ) : (
-        comments.map((comment) => (
-          <div
-            key={comment.id}
-            style={{
-              padding: "10px 0",
-              borderBottom:
-                "1px solid #e2e8f0",
-            }}
-          >
-            <div>
-              <strong>
-                {comment.employees?.full_name ||
-                  "Unknown Employee"}
-              </strong>
-
-              {comment.employees
-                ?.employee_code && (
-                <span>
-                  {" "}
-                  (
-                  {
-                    comment.employees
-                      .employee_code
-                  }
-                  )
-                </span>
-              )}
-            </div>
-
-            <p
-              style={{
-                margin: "6px 0",
-              }}
-            >
-              {comment.comment}
-            </p>
-
-            <small
-              style={{
-                color: "#64748b",
-              }}
-            >
-              {comment.created_at
-                ? new Date(
-                    comment.created_at
-                  ).toLocaleString()
-                : ""}
-            </small>
-          </div>
-        ))
+      {loading && (
+        <div className="comments-empty">
+          Loading comments...
+        </div>
       )}
 
-      {/* ADD COMMENT */}
+      {!loading && error && (
+        <div className="comments-empty">
+          {error}
+        </div>
+      )}
 
-      <div
-        style={{
-          marginTop: "15px",
-        }}
-      >
+      {!loading &&
+        !error &&
+        comments.length === 0 && (
+          <div className="comments-empty">
+            No comments yet.
+          </div>
+        )}
+
+      {!loading &&
+        !error &&
+        comments.map((comment) => {
+          const employee =
+            comment.employees || {};
+
+          const initials =
+            employee.full_name
+              ?.split(" ")
+              .map((x) => x[0])
+              .join("")
+              .substring(0, 2)
+              .toUpperCase() || "A";
+
+          return (
+            <div
+              key={comment.id}
+              className="comment-card"
+            >
+              <div className="comment-avatar">
+                {initials}
+              </div>
+
+              <div className="comment-content">
+
+                <div className="comment-top">
+
+                  <div>
+
+                    <strong>
+                      {employee.full_name ||
+                        "Unknown Employee"}
+                    </strong>
+
+                    <div className="comment-role">
+                      {employee.employee_code}
+                    </div>
+
+                  </div>
+
+                  <span className="comment-date">
+                    {comment.created_at
+                      ? new Date(
+                          comment.created_at
+                        ).toLocaleString()
+                      : ""}
+                  </span>
+
+                </div>
+
+                <p className="comment-text">
+                  {comment.comment}
+                </p>
+
+              </div>
+
+            </div>
+          );
+        })}
+
+      <div className="comment-box">
+
         <textarea
+          rows={4}
           value={commentText}
           onChange={(e) =>
             setCommentText(e.target.value)
           }
           placeholder="Write a comment..."
-          rows={3}
-          style={{
-            width: "100%",
-            padding: "10px",
-            boxSizing: "border-box",
-          }}
         />
 
         <button
           onClick={handleAddComment}
           disabled={submitting}
-          style={{
-            marginTop: "8px",
-            padding: "8px 15px",
-            cursor: submitting
-              ? "not-allowed"
-              : "pointer",
-          }}
+          className="post-comment-btn"
         >
           {submitting
             ? "Posting..."
             : "Post Comment"}
         </button>
+
       </div>
+
     </div>
   );
 };

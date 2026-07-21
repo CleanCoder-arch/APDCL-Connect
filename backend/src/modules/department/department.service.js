@@ -31,6 +31,75 @@ class DepartmentService {
         return data;
     }
 
+    async getDepartmentDashboard() {
+
+        const { data, error } = await supabase
+            .from("departments")
+            .select(`
+            id,
+            department_name,
+            employees (
+                id,
+                status
+            )
+        `);
+
+        if (error) {
+            throw new Error(error.message);
+        }
+
+        console.log("Department Dashboard Data:");
+        console.log(JSON.stringify(data, null, 2));
+
+        const departments = data.map((department) => {
+
+            const employees = department.employees || [];
+
+            const employeeCount = employees.length;
+
+            const activeEmployees =
+                employees.filter(
+                    (employee) => employee.status === "ACTIVE"
+                ).length;
+
+            const inactiveEmployees =
+                employees.filter(
+                    (employee) => employee.status !== "ACTIVE"
+                ).length;
+
+            return {
+                id: department.id,
+                department_name: department.department_name,
+                employee_count: employeeCount,
+                active: activeEmployees,
+                inactive: inactiveEmployees,
+            };
+
+        });
+
+        const summary = {
+            totalDepartments: departments.length,
+            totalEmployees: departments.reduce(
+                (sum, department) => sum + department.employee_count,
+                0
+            ),
+            activeEmployees: departments.reduce(
+                (sum, department) => sum + department.active,
+                0
+            ),
+            inactiveEmployees: departments.reduce(
+                (sum, department) => sum + department.inactive,
+                0
+            ),
+        };
+
+        return {
+            summary,
+            departments,
+        };
+
+    }
+
     // Get Departments
     async getDepartments(query) {
 
@@ -45,7 +114,10 @@ class DepartmentService {
 
         let queryBuilder = supabase
             .from("departments")
-            .select("*", { count: "exact" });
+            .select(`
+    *,
+    employees(id)
+`, { count: "exact" })
 
         // Search
         if (search) {
@@ -96,6 +168,13 @@ class DepartmentService {
         if (error) {
             throw new Error(error.message);
         }
+
+        const departments = data.map((department) => ({
+            ...department,
+            employee_count: department.employees
+                ? department.employees.length
+                : 0,
+        }));
 
         return {
 
@@ -193,6 +272,35 @@ class DepartmentService {
         }
 
         return data;
+    }
+
+    async getDepartmentEmployees(departmentId) {
+
+        const { data, error } = await supabase
+            .from("employees")
+            .select(`
+                id,
+                employee_code,
+                full_name,
+                email,
+                phone,
+                status,
+                designations (
+                    designation_name
+                ),
+                roles (
+                    role_name
+                )
+            `)
+            .eq("department_id", departmentId)
+            .order("full_name");
+
+        if (error) {
+            throw new Error(error.message);
+        }
+
+        return data;
+
     }
 
 }

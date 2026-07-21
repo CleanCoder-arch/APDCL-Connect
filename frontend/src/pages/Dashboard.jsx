@@ -60,18 +60,6 @@ const Dashboard = () => {
                 }}
             />
 
-            <DashboardCharts
-                statistics={statistics}
-                priorityStatistics={priorityStatistics}
-            />
-
-            <RecentEmployees
-                employees={employees.recent ?? []}
-            />
-
-            <RecentComplaints
-                complaints={complaints.recent ?? []}
-            />
         </>
     );
 };

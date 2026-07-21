@@ -89,6 +89,58 @@ class DepartmentController {
         }
     }
 
+    async getDepartmentDashboard(req, res, next) {
+
+        try {
+
+            const dashboard =
+                await departmentService.getDepartmentDashboard();
+
+            return res.status(200).json({
+
+                success: true,
+
+                message: "Department dashboard fetched successfully",
+
+                data: dashboard
+
+            });
+
+        } catch (error) {
+
+            next(error);
+
+        }
+
+    }
+
+    async getDepartmentEmployees(req, res, next) {
+
+    try {
+
+        const employees =
+            await departmentService.getDepartmentEmployees(
+                req.params.id
+            );
+
+        return res.status(200).json({
+
+            success: true,
+
+            message: "Department employees fetched successfully",
+
+            data: employees
+
+        });
+
+    } catch (error) {
+
+        next(error);
+
+    }
+
+}
+
 }
 
 module.exports = new DepartmentController();

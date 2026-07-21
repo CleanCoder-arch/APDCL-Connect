@@ -32,19 +32,6 @@ const Settings = () => {
           marginTop: 25,
         }}
       >
-        <button
-          style={{
-            padding: "12px 25px",
-            border: "none",
-            borderRadius: 8,
-            background: "#2563eb",
-            color: "#fff",
-            cursor: "pointer",
-            fontWeight: 600,
-          }}
-        >
-          Edit Profile
-        </button>
 
         <button
           onClick={() => setOpenPassword(true)}

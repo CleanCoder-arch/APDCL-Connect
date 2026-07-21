@@ -51,28 +51,9 @@ const EmployeeSidebar = () => {
           <span>Community Feed</span>
         </NavLink>
 
-        <p className="employee-menu-title">COMPLAINTS</p>
+        
 
-        <NavLink
-          to="/employee/complaints"
-          end
-          className={({ isActive }) =>
-            isActive ? "employee-menu-item active" : "employee-menu-item"
-          }
-        >
-          <ClipboardList size={20} />
-          <span>My Complaints</span>
-        </NavLink>
-
-        <NavLink
-          to="/employee/complaints/new"
-          className={({ isActive }) =>
-            isActive ? "employee-menu-item active" : "employee-menu-item"
-          }
-        >
-          <PlusCircle size={20} />
-          <span>Raise Complaint</span>
-        </NavLink>
+        
 
         <p className="employee-menu-title">ACCOUNT</p>
 

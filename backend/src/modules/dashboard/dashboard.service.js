@@ -380,6 +380,56 @@ class DashboardService {
 
     }
 
+    async getEmployeeDashboard(employeeId) {
+
+    // My Posts
+    const { data: posts } = await supabase
+        .from("posts")
+        .select(`
+            id,
+            title,
+            content,
+            created_at
+        `)
+        .eq("employee_id", employeeId)
+        .order("created_at", { ascending: false });
+
+    // My Votes
+    const { count: engagedQueries } = await supabase
+        .from("post_votes")
+        .select("*", { count: "exact", head: true })
+        .eq("employee_id", employeeId);
+
+    // Votes on my posts
+    const postIds = posts.map(post => post.id);
+
+    let peopleEngaged = 0;
+
+    if (postIds.length > 0) {
+
+        const { count } = await supabase
+            .from("post_votes")
+            .select("*", {
+                count: "exact",
+                head: true,
+            })
+            .in("post_id", postIds);
+
+        peopleEngaged = count || 0;
+    }
+
+    return {
+
+        engagedQueries,
+
+        peopleEngaged,
+
+        postCount: posts.length,
+
+        posts,
+    };
+}
+
 }
 
 module.exports = new DashboardService();

@@ -1,16 +1,18 @@
+import { useState } from "react";
+
 import EmployeeHeader from "../components/employee/EmployeeHeader";
 import EmployeeFilters from "../components/employee/EmployeeFilters";
 import EmployeeTable from "../components/employee/EmployeeTable";
-import useEmployees from "../hooks/useEmployees";
-import { useState } from "react";
-import EmployeeModal from "../components/employee/EmployeeModal";
 import EmployeePagination from "../components/employee/EmployeePagination";
-import { deleteEmployee } from "../api/employee.api";
+import EmployeeModal from "../components/employee/EmployeeModal";
+
+import useEmployees from "../hooks/useEmployees";
 import useRoles from "../hooks/useRoles";
+
+import { deleteEmployee } from "../api/employee.api";
 
 const Employees = () => {
   const [openModal, setOpenModal] = useState(false);
-
   const [selectedEmployee, setSelectedEmployee] = useState(null);
 
   const {
@@ -27,12 +29,13 @@ const Employees = () => {
 
   const handleEdit = (employee) => {
     setSelectedEmployee(employee);
-
     setOpenModal(true);
   };
 
   const handleDelete = async (employee) => {
-    const confirmDelete = window.confirm(`Deactivate ${employee.full_name}?`);
+    const confirmDelete = window.confirm(
+      `Deactivate ${employee.full_name}?`
+    );
 
     if (!confirmDelete) return;
 
@@ -45,21 +48,26 @@ const Employees = () => {
     } catch (err) {
       console.error(err);
 
-      alert(err.response?.data?.message || "Unable to deactivate employee");
+      alert(
+        err.response?.data?.message ||
+          "Unable to deactivate employee"
+      );
     }
   };
 
-  if (loading) {
-    return <h2>Loading Employees...</h2>;
-  }
+  if (loading) return <h2>Loading Employees...</h2>;
 
-  if (error) {
-    return <h2>{error}</h2>;
-  }
+  if (error) return <h2>{error}</h2>;
 
   return (
-    <div>
-      <EmployeeHeader onAddEmployee={() => setOpenModal(true)} />
+    <div className="employee-page">
+
+      <EmployeeHeader
+        onAddEmployee={() => {
+          setSelectedEmployee(null);
+          setOpenModal(true);
+        }}
+      />
 
       <EmployeeFilters
         filters={filters}
@@ -81,13 +89,14 @@ const Employees = () => {
 
       <EmployeeModal
         open={openModal}
+        employee={selectedEmployee}
+        refreshEmployees={refreshEmployees}
         onClose={() => {
           setOpenModal(false);
           setSelectedEmployee(null);
         }}
-        employee={selectedEmployee}
-        refreshEmployees={refreshEmployees}
       />
+
     </div>
   );
 };

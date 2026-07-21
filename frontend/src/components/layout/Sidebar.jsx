@@ -45,26 +45,11 @@ const menu = [
         icon: Building2,
         path: "/departments",
       },
-      {
-        name: "Designations",
-        icon: Briefcase,
-        path: "/designations",
-      },
+  
       {
         name: "Roles",
         icon: Shield,
         path: "/roles",
-      },
-    ],
-  },
-
-  {
-    title: "COMPLAINTS",
-    items: [
-      {
-        name: "Complaints",
-        icon: ClipboardList,
-        path: "/complaints",
       },
     ],
   },
@@ -77,23 +62,13 @@ const menu = [
     title: "COMMUNITY",
     items: [
       {
-        name: "Community",
+        name: "Company Queries",
         icon: MessageSquare,
         path: "/community",
       },
     ],
   },
 
-  {
-    title: "REPORTS",
-    items: [
-      {
-        name: "Analytics",
-        icon: BarChart3,
-        path: "/analytics",
-      },
-    ],
-  },
 
   {
     title: "SETTINGS",
@@ -115,6 +90,16 @@ const Sidebar = () => {
   const navigate = useNavigate();
 
   const { logout } = useAuth();
+
+  <NavLink
+    to="/community"
+    className={({ isActive }) =>
+        isActive ? "menu-item active" : "menu-item"
+    }
+>
+    <MessageSquare size={20} />
+    <span>Community Feed</span>
+</NavLink>
 
   // ===============================
   // LOGOUT
