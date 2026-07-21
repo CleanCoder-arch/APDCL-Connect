@@ -1,7 +1,8 @@
 import axios from "axios";
 
 const api = axios.create({
-    baseURL: "https://apdcl-connect-backend.onrender.com/api/vi",
+  baseURL:
+    "https://apdcl-connect-bac.onrender.com/api/v1",
 });
 
 api.interceptors.request.use((config) => {
